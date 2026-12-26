@@ -1,0 +1,51 @@
+// Approximate town centres, followed by local outing ideas. Keep nearby sights together.
+export const places = {
+  Kochi: [9.97,76.28,'Fort Kochi waterfront','Mattancherry and Jew Town'],
+  Munnar: [10.09,77.06,'Tea Museum and tea gardens','Mattupetty Dam and Echo Point'],
+  Thekkady: [9.60,77.16,'Periyar Lake boat ride','Kumily spice walk'],
+  Alleppey: [9.50,76.34,'Backwater cruise','Alappuzha beach'],
+  Vagamon: [9.69,76.91,'Rolling meadows','Pine forest walk'],
+  Dandeli: [15.25,74.62,'Kali River activities','Forest birdwatching'],
+  Gokarna: [14.55,74.32,'Om Beach','Kudle Beach sunset'],
+  Murudeshwar: [14.09,74.49,'Shiva statue and temple','Beach promenade'],
+  Chikmagalur: [13.32,75.77,'Coffee estate walk','Mullayanagiri viewpoint'],
+  Coorg: [12.42,75.74,'Abbey Falls and Raja’s Seat','Madikeri Fort and market'],
+  Mysuru: [12.30,76.64,'Mysore Palace','Devaraja Market'],
+  Coimbatore: [11.02,76.96,'Adiyogi visit','Perur temple'],
+  Ooty: [11.41,76.70,'Botanical Gardens and Ooty Lake','Doddabetta Peak and tea factory'],
+  Coonoor: [11.35,76.80,'Sim’s Park','Dolphin’s Nose viewpoint'],
+  Kodaikanal: [10.24,77.49,'Lake cycling and Bryant Park','Coaker’s Walk and Pillar Rocks'],
+  Wayanad: [11.61,76.08,'Pookode Lake and Lakkidi','Edakkal Caves'],
+  Udupi: [13.34,74.75,'Sri Krishna Matha and Car Street','Malpe Beach and St Mary’s Island'],
+  Agumbe: [13.51,75.10,'Rainforest walk','Sunset viewpoint'],
+  Honnavar: [14.28,74.45,'Sharavathi backwaters','Mangrove boardwalk'],
+  Kollur: [13.86,74.81,'Mookambika Temple','Souparnika riverside'],
+  Kodachadri: [13.86,74.87,'Guided mountain outing'],
+  Kudremukh: [13.21,75.25,'Guided national park outing'],
+  Karkala: [13.21,74.99,'Bahubali statue'],
+  Moodabidri: [13.07,74.99,'Thousand Pillar Temple'],
+  Dharmasthala: [12.95,75.38,'Manjunatha Temple'],
+  Varanga: [13.41,75.00,'Kere Basadi lake temple'],
+  Kullu: [31.96,77.11,'Beas Valley views','Shawl weaving workshop'],
+  Manali: [32.24,77.19,'Hadimba Temple and Old Manali','Vashisht village'],
+  'Solang Valley': [32.32,77.16,'Valley viewpoint and ropeway'],
+  'Atal Tunnel': [32.40,77.14,'Drive through the tunnel towards Lahaul'],
+  Sissu: [32.48,77.12,'Lake and waterfall views'],
+  Kasol: [32.01,77.32,'Parvati riverside walk','Chalal trail'],
+  Manikaran: [32.03,77.35,'Gurudwara and hot springs'],
+  Rohtang: [32.37,77.25,'Mountain pass excursion with permit'],
+  Rishikesh: [30.09,78.27,'Ram Jhula and riverfront','Triveni Ghat aarti'],
+  Jibhi: [31.59,77.35,'Village walk and waterfall'],
+  'Jalori Pass': [31.54,77.37,'Pass viewpoint'],
+  Chandigarh: [30.73,76.78,'Rock Garden and Sukhna Lake'],
+  Delhi: [28.61,77.21,'India Gate and Kartavya Path'],
+  Bengaluru: [12.97,77.59], Hyderabad: [17.39,78.49], Chennai: [13.08,80.27],
+  Mangaluru: [12.91,74.86], Goa: [15.49,73.83], Kozhikode: [11.26,75.78],
+  Madurai: [9.93,78.12], Trivandrum: [8.52,76.94], Hubballi: [15.36,75.12],
+}
+
+export function packageStops(location) {
+  return location.replace(/ *\([^)]*\)/g, '').split(/ *[•,&] */)
+    .map(name => name.replace('Western Ghats', 'Agumbe').replace(' National Park', ''))
+    .filter(name => Object.hasOwn(places, name))
+}
