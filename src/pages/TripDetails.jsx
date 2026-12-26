@@ -1,3 +1,4 @@
+import TripPlanner from '../components/trips/TripPlanner.jsx';
 import { useState } from 'react';
 import {
   FaBed,
@@ -61,6 +62,7 @@ export default function TripDetails() {
             <a className="btn btn--light" href="#itinerary">
               View Itinerary
             </a>
+            <a className="btn btn--light" href="#planner">Customise trip</a>
           </div>
         </div>
       </section>
@@ -105,6 +107,8 @@ export default function TripDetails() {
           ))}
         </div>
       </section>
+
+      <TripPlanner key={trip.slug} trip={trip} />
 
       <section className="section" id="itinerary">
         <div className="container section-heading">
